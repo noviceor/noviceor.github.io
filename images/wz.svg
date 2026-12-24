@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-label="Wenshuo Zhang">
+  <circle cx="160" cy="160" r="160" fill="#1b3d59"/>
+  <circle cx="160" cy="160" r="145" fill="none" stroke="#9dc9d9" stroke-width="1.5"/>
+  <g fill="none" stroke="#f8fafc" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M55 116 82 206 111 125 140 206 167 116"/>
+    <path d="M188 116H256L188 204H257"/>
+  </g>
+</svg>

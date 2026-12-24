@@ -1,0 +1,28 @@
+---
+layout: archive
+title: "Publications"
+archive_collection: publications
+permalink: /publications/
+author_profile: true
+---
+
+{% if site.author.googlescholar %}
+  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
+{% endif %}
+
+{% include base_path %}
+
+{% for category in site.publication_category %}
+  {% assign papers = site.publications | where: 'category', category[0] | sort: 'year' | reverse %}
+  {% if papers.size > 0 %}
+    <h2>{{ category[1].title }}</h2>
+    <div class="publications-list">
+    {% for paper in papers %}
+      {% include publication-entry.html paper=paper %}
+    {% endfor %}
+    </div>
+  {% endif %}
+{% endfor %}
+
+
+

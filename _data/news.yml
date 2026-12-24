@@ -1,0 +1,13 @@
+# Most recent first. Use YYYY-MM when the month is known, or YYYY.
+- date: "2026-12"
+  text: "We submitted a manuscript to ***Pattern Recognition (PR)***."
+- date: "2026-11"
+  text: "We updated our [arXiv preprint](https://arxiv.org/abs/2610.17991v2) on underwater image restoration."
+- date: "2026-10"
+  text: "I received the **National Scholarship for Graduate Students**."
+- date: "2026-10"
+  text: "We posted a [preprint on polarization-based underwater image restoration](https://arxiv.org/abs/2610.17991v1) on arXiv."
+- date: "2026-04"
+  text: "We submitted a manuscript to ***IEEE Transactions on Image Processing (TIP)***."
+- date: "2026"
+  text: "Our [paper on UAV image stitching](https://ieeexplore.ieee.org/abstract/document/11664083) was published in ***IEEE Geoscience and Remote Sensing Letters***."

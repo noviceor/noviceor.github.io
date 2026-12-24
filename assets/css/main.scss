@@ -1,0 +1,337 @@
+---
+---
+
+/*
+ * This file controls what is imported from /_sass
+ *
+ * Note that the files are processed in the order they are imported, so they are partly
+   sorted by the dependencies. Also, the first two lines of the file are required by Jekyll.
+ */
+
+@import
+    "vendor/breakpoint/breakpoint",
+
+    "themes",
+    "theme/{{ site.site_theme | default: 'default' | append: '_light' }}",
+    "theme/{{ site.site_theme | default: 'default' | append: '_dark' }}",
+
+    "include/mixins",
+    "vendor/susy/susy",
+
+    "layout/reset",
+    "layout/base",
+
+    "include/utilities",
+    "layout/tables",
+    "layout/buttons",
+    "layout/notices",
+    "layout/masthead",
+    "layout/navigation",
+    "layout/footer",
+    "syntax",
+
+    "layout/forms",
+
+    "layout/page",
+    "layout/archive",
+    "layout/sidebar"
+;
+
+/* Improve contrast while keeping the default Academic Pages theme. */
+:root:not([data-theme="dark"]) {
+  --global-link-color: #176686;
+  --global-link-color-hover: #104862;
+  --global-link-color-visited: #315c79;
+  --global-text-color-light: #586775;
+}
+
+html[data-theme="dark"] {
+  --global-link-color: #8bd9f4;
+  --global-link-color-hover: #c5ebff;
+  --global-link-color-visited: #add3f4;
+}
+
+.page__content [id] {
+  scroll-margin-top: 5rem;
+}
+
+/* The footer should sit below the last paper, even on short laptop displays. */
+@media (min-width: 769px) {
+  .page__footer { position: absolute; }
+}
+
+.sidebar div.author__avatar {
+  width: 56px;
+  @include breakpoint($large) { width: 100%; }
+}
+
+.profile-photo {
+  display: block;
+  width: 100%;
+  max-width: 175px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  outline: 1px solid var(--global-border-color);
+  outline-offset: 3px;
+}
+
+.sidebar .profile-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: 50% 0;
+  transform: scale(1.32) translateX(-1.5%);
+}
+
+.author__urls .profile-email {
+  font-size: .96em;
+}
+
+@media (max-width: 924px) {
+  .author__content { padding-right: 10px; }
+  .sidebar .author__urls { z-index: 2; }
+}
+
+/* The paper list uses the available column width on both pages. */
+@include breakpoint($large) {
+  .page:has(.publications-list) { padding-right: 1.1%; }
+  .page:has(.publications-list) .page__content > p { max-width: 78ch; }
+}
+
+.publications-list {
+  margin: 1.2em 0;
+
+  .publication-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 26%) minmax(0, 1fr);
+    gap: clamp(16px, 2vw, 28px);
+    align-items: start;
+    scroll-margin-top: 5rem;
+  }
+
+  .publication-entry + .publication-entry {
+    border-top: 1px solid var(--global-border-color);
+    margin-top: 1.3em;
+    padding-top: 1.3em;
+  }
+
+  .pub-badge {
+    display: block;
+    background: #1c577d;
+    color: white;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.65;
+    margin: 2px 0 9px;
+    border-radius: 4px;
+  }
+  .pub-badge--preprint { background: #a70989; }
+
+  .pub-zoom {
+    display: block;
+    position: relative;
+    background: white;
+    cursor: zoom-in;
+    border: 1px solid var(--global-border-color);
+    border-radius: 3px;
+    padding: 3px;
+    overflow: hidden;
+    img { display: block; width: 100%; height: auto; }
+    span {
+      position: absolute;
+      bottom: 3px;
+      right: 3px;
+      padding: 4px 8px;
+      color: white;
+      background: rgba(15,35,53,.85);
+      font-size: 13px;
+      border-radius: 3px;
+      opacity: 0;
+    }
+    &:hover span, &:focus-visible span { opacity: 1; }
+    &:hover img { box-shadow: none; }
+  }
+
+  .pub-title {
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.32;
+    margin: 0 0 .32em;
+    text-wrap: pretty;
+    a, a:visited { color: var(--global-text-color); text-decoration: none; }
+    a:hover, a:focus-visible { color: var(--global-link-color); text-decoration: underline; }
+  }
+
+  .pub-details p {
+    font-size: .88em;
+    line-height: 1.47;
+    margin: .18em 0;
+  }
+  .pub-authors strong { text-decoration: underline; text-underline-offset: 2px; }
+  .pub-venue { color: var(--global-text-color); }
+
+  .pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin-top: .56em;
+    a, a:visited {
+      text-decoration: none;
+      border: 1px solid currentColor;
+      border-radius: 3px;
+      color: var(--global-text-color);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      min-width: 54px;
+      padding: 4px 11px;
+      line-height: 1.4;
+    }
+    a:hover, a:focus-visible {
+      background: var(--global-text-color);
+      color: var(--global-bg-color);
+      border-color: var(--global-text-color);
+      text-decoration: none;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .publications-list {
+    .publication-entry { grid-template-columns: 29% minmax(0, 1fr); gap: 12px; }
+    .pub-badge { font-size: 11px; margin-bottom: 6px; }
+    .pub-details p { font-size: 14px; }
+    .pub-links { gap: 6px; }
+    .pub-links a, .pub-links a:visited { padding: 6px 8px; min-width: 42px; }
+  }
+}
+
+.pub-dialog {
+  padding: 0;
+  margin: auto;
+  width: min(94vw, 1420px);
+  max-width: 94vw;
+  max-height: 92vh;
+  color: var(--global-text-color);
+  background: var(--global-bg-color);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 16px 80px rgba(0,0,0,.35);
+  &::backdrop { background: rgba(12,21,32,.78); }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 68vh;
+    object-fit: contain;
+    background: white;
+    padding: 12px;
+  }
+  .pub-dialog__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    gap: 1em;
+    font-size: 16px;
+  }
+  .pub-dialog__meta { font-size: 14px; }
+  .pub-dialog__original { white-space: nowrap; }
+  button {
+    cursor: pointer;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    font-size: 26px;
+    line-height: 1;
+    padding: 4px 8px;
+  }
+}
+html:has(.pub-dialog[open]) { overflow: hidden; }
+
+.page__content .news {
+  --news-blue: #285ad3;
+  --news-bg: #f5f7fa;
+  margin: 1.6em 0 1.85em;
+
+  .news-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .75em;
+  }
+  h2 {
+    margin: 0;
+    padding: 0 0 .42em;
+    border-bottom: 2px solid var(--news-blue);
+    i { color: var(--global-text-color-light); font-size: .82em; margin-right: .25em; }
+  }
+  .news-controls:not([hidden]) { display: flex; gap: 3px; }
+  button {
+    color: var(--global-text-color);
+    padding: 0;
+    height: 32px;
+    width: 32px;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    background: transparent;
+    cursor: pointer;
+    &:hover, &:focus-visible { color: var(--news-blue); background: var(--news-bg); }
+  }
+  .news-panel {
+    background: var(--news-bg);
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(25,45,80,.06);
+    padding: 13px 12px 13px 17px;
+  }
+  .news-window {
+    overflow-y: auto;
+    max-height: 11em;
+    scrollbar-width: thin;
+    scrollbar-color: var(--global-dark-border-color) transparent;
+    font-size: .88em;
+  }
+  ul { padding: 0; margin: 0; list-style: none; }
+  li {
+    display: grid;
+    grid-template-columns: 7px 7.5ch 1fr;
+    gap: 11px;
+    margin: 0;
+    padding: .43em 10px .43em 0;
+    line-height: 1.5;
+    align-items: baseline;
+  }
+  li:before {
+    content: "";
+    border-radius: 50%;
+    background: var(--news-blue);
+    width: 6px;
+    height: 6px;
+    transform: translateY(-2px);
+  }
+  time { font-weight: 700; font-variant-numeric: tabular-nums; }
+  a { text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+  @media (max-width: 600px) {
+    .news-panel { padding: 9px 6px 9px 11px; }
+    li { grid-template-columns: 6px 7ch 1fr; gap: 7px; padding-right: 4px; }
+  }
+}
+html[data-theme="dark"] .page__content .news {
+  --news-blue: #96befc;
+  --news-bg: #353a41;
+}
+@media print {
+  .page__content .news .news-window { max-height: none !important; }
+  .page__content .news .news-controls:not([hidden]) { display: none; }
+}

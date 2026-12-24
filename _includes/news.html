@@ -1,0 +1,22 @@
+<section class="news" aria-labelledby="news-heading">
+  <div class="news-heading">
+    <h2 id="news-heading"><i class="far fa-newspaper" aria-hidden="true"></i> News</h2>
+    <div class="news-controls" hidden>
+      <button type="button" data-news="prev" aria-controls="news-window" aria-label="Previous news" title="Previous news"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>
+      <button type="button" data-news="toggle" aria-controls="news-window" aria-label="Pause automatic scrolling" title="Pause automatic scrolling"><i class="fas fa-pause" aria-hidden="true"></i></button>
+      <button type="button" data-news="next" aria-controls="news-window" aria-label="Next news" title="Next news"><i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="news-panel">
+    <div class="news-window" id="news-window" tabindex="0" role="region" aria-label="Latest news">
+      <ul>
+        {% for event in site.data.news %}
+        <li>
+          <time datetime="{{ event.date | escape }}">{{ event.date | replace: '-', '.' }}</time>
+          <span>{{ event.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

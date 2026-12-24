@@ -1,0 +1,18 @@
+{% if site.publications.size > 0 %}
+<dialog class="pub-dialog" aria-labelledby="figure-title">
+  <div class="pub-dialog__bar">
+    <strong id="figure-title"></strong>
+    <button type="button" aria-label="Close figure" autofocus>&times;</button>
+  </div>
+  <img alt="">
+  <div class="pub-dialog__bar pub-dialog__meta">
+    <span></span>
+    <a target="_blank" rel="noopener" class="pub-dialog__original">Full size ↗</a>
+  </div>
+</dialog>
+{% endif %}
+<script type="module" src="{{ base_path }}/assets/js/main.min.js"></script>
+
+{% include analytics.html %}
+
+{% include comments-providers/scripts.html %}

@@ -1,0 +1,13 @@
+# The name in the masthead links to the homepage.
+main:
+  - title: "Publications"
+    url: /publications/
+    collection: publications
+  - title: "Projects"
+    url: /portfolio/
+    collection: portfolio
+  - title: "CV"
+    url: /files/cv.pdf
+    file: true
+  - title: "GitHub"
+    url: https://github.com/noviceor
